@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10b981">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="痩せよう">
+  <meta name="format-detection" content="telephone=no">
+  <title>痩せよう - ダイエット＆筋トレ記録</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2310b981'/%3E%3Crect x='96' y='206' width='48' height='100' rx='14' fill='%23fff'/%3E%3Crect x='368' y='206' width='48' height='100' rx='14' fill='%23fff'/%3E%3Crect x='144' y='176' width='40' height='160' rx='14' fill='%23fff'/%3E%3Crect x='328' y='176' width='40' height='160' rx='14' fill='%23fff'/%3E%3Crect x='184' y='238' width='144' height='36' rx='10' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="appleIcon" href="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="pageTitle">今日</h1>
+    <span id="headerDate" class="header-date"></span>
+  </header>
+
+  <main id="main">
+    <section id="tab-today" class="tab active" aria-label="今日"></section>
+    <section id="tab-workout" class="tab" aria-label="筋トレ"></section>
+    <section id="tab-analysis" class="tab" aria-label="分析"></section>
+    <section id="tab-settings" class="tab" aria-label="設定"></section>
+  </main>
+
+  <!-- インターバルタイマー（フローティング） -->
+  <div id="timerBar" class="timer-bar hidden" aria-label="インターバルタイマー">
+    <div class="timer-progress"><i id="timerProg"></i></div>
+    <div class="timer-main">
+      <button class="t-btn" data-act="t-adj" data-v="-15" aria-label="15秒減らす">−15</button>
+      <div id="timerDisp" class="timer-disp">1:30</div>
+      <button class="t-btn" data-act="t-adj" data-v="15" aria-label="15秒増やす">+15</button>
+      <button id="timerToggle" class="t-play" data-act="t-toggle" aria-label="開始/一時停止">▶</button>
+      <button class="t-btn" data-act="t-reset" aria-label="リセット">↺</button>
+    </div>
+    <div class="timer-presets">
+      <button data-act="t-preset" data-v="30">30秒</button>
+      <button data-act="t-preset" data-v="60">60秒</button>
+      <button data-act="t-preset" data-v="90">90秒</button>
+      <button data-act="t-preset" data-v="120">120秒</button>
+      <button id="autoToggle" class="auto" data-act="t-auto" title="セット完了で自動スタート">自動 ON</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="today">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+      <span>今日</span>
+    </button>
+    <button class="nav-btn" data-tab="workout">
+      <svg viewBox="0 0 24 24"><path d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11" /></svg>
+      <span>筋トレ</span>
+    </button>
+    <button class="nav-btn" data-tab="analysis">
+      <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6" /></svg>
+      <span>分析</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
